@@ -1,0 +1,33 @@
+<article class="blog-post-item" [class.bookmarked]="isBookmarked()">
+  <div class="post-header">
+    <h3 class="post-title" (click)="onPostClick()">{{ post.title }}</h3>
+    <button 
+      class="bookmark-btn"
+      [class.active]="isBookmarked()"
+      (click)="onToggleBookmark($event)"
+      [attr.aria-label]="isBookmarked() ? 'Remove bookmark' : 'Add bookmark'"
+    >
+      <span class="bookmark-icon">{{ isBookmarked() ? '★' : '☆' }}</span>
+    </button>
+  </div>
+  
+  <div class="post-meta">
+    <span class="post-date">{{ formattedDate() }}</span>
+    <span class="post-author">By {{ getAuthor() }}</span>
+    <span class="read-time">{{ getReadTime() }} min read</span>
+    <span class="post-id">ID: {{ post.id }}</span>
+  </div>
+  
+  <div class="post-excerpt">
+    {{ truncatedBody() }}
+  </div>
+  
+  <div class="post-actions">
+    <button class="read-more-btn" (click)="onPostClick()">
+      Read More
+    </button>
+    @if (isBookmarked()) {
+      <span class="bookmarked-indicator">Bookmarked</span>
+    }
+  </div>
+</article>

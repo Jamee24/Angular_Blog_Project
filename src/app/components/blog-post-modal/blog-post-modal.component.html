@@ -1,0 +1,64 @@
+@if (isOpen() && post()) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)" [attr.aria-hidden]="!isOpen()">
+    <div class="modal-container" #modalContent role="dialog" aria-modal="true" [attr.aria-labelledby]="'modal-title-' + post()!.id">
+      <div class="modal-header">
+        <h2 class="modal-title" [id]="'modal-title-' + post()!.id">{{ post()!.title }}</h2>
+        <div class="modal-header-actions">
+          <button 
+            class="bookmark-btn"
+            [class.active]="isBookmarked()"
+            (click)="onToggleBookmark()"
+            [attr.aria-label]="isBookmarked() ? 'Remove bookmark' : 'Add bookmark'"
+          >
+            <span class="bookmark-icon">{{ isBookmarked() ? '★' : '☆' }}</span>
+          </button>
+          <button class="close-btn" (click)="onClose()" aria-label="Close modal">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="post-meta">
+          <div class="meta-item">
+            <strong>Date:</strong> {{ formattedDate() }}
+          </div>
+          <div class="meta-item">
+            <strong>ID:</strong> {{ post()!.id }}
+          </div>
+          @if (post()!.author) {
+            <div class="meta-item">
+              <strong>Author:</strong> {{ post()!.author }}
+            </div>
+          }
+          @if (isBookmarked()) {
+            <div class="meta-item bookmarked">
+              <span class="bookmark-indicator">★ Bookmarked</span>
+            </div>
+          }
+        </div>
+
+        @if (post()!.tags && post()!.tags!.length > 0) {
+          <div class="tags-section">
+            <strong>Tags:</strong>
+            <div class="tags">
+              @for (tag of post()!.tags; track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="post-content">
+          <div class="content-text">
+            {{ post()!.body }}
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="close-footer-btn" (click)="onClose()">Close</button>
+      </div>
+    </div>
+  </div>
+}

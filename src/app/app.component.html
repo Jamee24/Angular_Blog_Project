@@ -1,0 +1,83 @@
+<div class="app-container">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">
+        <span class="title-icon">📝</span>
+        Angular Blog
+      </h1>
+      <div class="header-stats">
+        <div class="stat-item">
+          <span class="stat-value">{{ posts().length }}</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ bookmarkCount() }}</span>
+          <span class="stat-label">Bookmarked</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Cache Status -->
+    @if (cacheStats(); as stats) {
+      <div class="cache-info">
+        <div class="cache-status" [class.active]="stats.hasCachedData">
+          <span class="cache-icon">{{ stats.hasCachedData ? '🟢' : '🔴' }}</span>
+          <span class="cache-text">
+            @if (stats.hasCachedData) {
+              Cache: {{ stats.cacheSize }} posts (expires {{ getCacheExpiryText(stats.timeUntilExpiry) }})
+            } @else {
+              No cached data
+            }
+          </span>
+          @if (stats.hasCachedData) {
+            <button class="refresh-btn" (click)="refreshPosts()" title="Refresh posts">
+              🔄
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <app-blog-post-list
+      [posts]="posts"
+      [loading]="loading"
+      [error]="error"
+      (postClick)="openPostModal($event)"
+      (retry)="loadPosts()"
+    />
+  </main>
+
+  <!-- Modal -->
+  <app-blog-post-modal
+    [isOpen]="isModalOpen"
+    [post]="selectedPost"
+    (close)="closeModal()"
+  />
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 Angular Blog System - Built with Angular 17</p>
+      <div class="footer-links">
+        <button class="footer-btn" (click)="clearCache()">Clear Cache</button>
+        <button class="footer-btn" (click)="exportBookmarks()">Export Bookmarks</button>
+        <button class="footer-btn" (click)="showStats()">Show Stats</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Debug Panel (Development Only) -->
+  @if (showDebugPanel()) {
+    <div class="debug-panel">
+      <button class="debug-toggle" (click)="toggleDebugPanel()">Debug</button>
+      <div class="debug-content">
+        <h4>Application State</h4>
+        <pre>{{ getDebugInfo() | json }}</pre>
+      </div>
+    </div>
+  }
+</div>

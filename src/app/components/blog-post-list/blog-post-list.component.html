@@ -1,0 +1,118 @@
+<div class="blog-post-list-container">
+  <!-- Controls Section -->
+  <div class="controls-section">
+    <div class="search-controls">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search posts by title or content..."
+          [value]="searchTerm()"
+          (input)="onSearchChange($event)"
+          class="search-input"
+          aria-label="Search blog posts"
+        />
+        @if (searchTerm()) {
+          <button class="clear-search-btn" (click)="clearSearch()" aria-label="Clear search">
+            &times;
+          </button>
+        }
+      </div>
+      @if (searchTerm()) {
+        <div class="search-results-info">
+          Found {{ filteredPosts().length }} of {{ posts().length }} posts
+        </div>
+      }
+    </div>
+
+    <div class="filter-controls">
+      <div class="sort-controls">
+        <label for="sort-field" class="sort-label">Sort by:</label>
+        <select
+          id="sort-field"
+          [value]="sortOptions().field"
+          (change)="onSortFieldChange($event)"
+          class="sort-select"
+        >
+          <option value="title">Title</option>
+          <option value="dateCreated">Date Created</option>
+          <option value="id">ID</option>
+        </select>
+        
+        <button
+          class="sort-direction-btn"
+          (click)="toggleSortDirection()"
+          [attr.aria-label]="'Sort ' + (sortOptions().direction === 'asc' ? 'descending' : 'ascending')"
+          [title]="'Sort ' + (sortOptions().direction === 'asc' ? 'descending' : 'ascending')"
+        >
+          <span class="sort-icon">{{ sortOptions().direction === 'asc' ? '↑' : '↓' }}</span>
+        </button>
+      </div>
+
+      <div class="view-controls">
+        <button
+          class="filter-btn"
+          [class.active]="showBookmarksOnly()"
+          (click)="toggleBookmarksFilter()"
+          [attr.aria-pressed]="showBookmarksOnly()"
+        >
+          <span class="bookmark-icon">★</span>
+          Bookmarked ({{ bookmarkCount() }})
+        </button>
+        
+        <div class="results-count">
+          {{ displayedPosts().length }} posts
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Posts List -->
+  <div class="posts-section">
+    @if (loading()) {
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading blog posts...</p>
+      </div>
+    } @else if (error()) {
+      <div class="error-state">
+        <h3>Error Loading Posts</h3>
+        <p>{{ error() }}</p>
+        <button class="retry-btn" (click)="onRetry()">Retry</button>
+      </div>
+    } @else if (displayedPosts().length === 0 && posts().length > 0) {
+      <div class="no-results-state">
+        <h3>No posts found</h3>
+        <p>Try adjusting your search or filter criteria.</p>
+        @if (searchTerm() || showBookmarksOnly()) {
+          <button class="clear-filters-btn" (click)="clearAllFilters()">
+            Clear all filters
+          </button>
+        }
+      </div>
+    } @else if (posts().length === 0) {
+      <div class="empty-state">
+        <h3>No blog posts available</h3>
+        <p>There are no blog posts to display at this time.</p>
+      </div>
+    } @else {
+      <div class="posts-grid" role="list">
+        @for (post of displayedPosts(); track post.id) {
+          <div role="listitem">
+            <app-blog-post-item
+              [post]="post"
+              (postClick)="onPostClick($event)"
+            />
+          </div>
+        }
+      </div>
+
+      @if (displayedPosts().length < filteredPosts().length) {
+        <div class="load-more-section">
+          <button class="load-more-btn" (click)="loadMore()">
+            Load More ({{ filteredPosts().length - displayedPosts().length }}) remaining
+          </button>
+        </div>
+      }
+    }
+  </div>
+</div>

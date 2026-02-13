@@ -1,0 +1,164 @@
+.blog-post-item {
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.blog-post-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #007acc;
+  transform: translateY(-2px);
+}
+
+.blog-post-item.bookmarked {
+  border-left: 4px solid #ffc107;
+  background: #fffdf0;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  gap: 1rem;
+}
+
+.post-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  flex: 1;
+}
+
+.post-title:hover {
+  color: #007acc;
+}
+
+.bookmark-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookmark-btn:hover {
+  background: #f8f9fa;
+  transform: scale(1.1);
+}
+
+.bookmark-btn.active {
+  color: #ffc107;
+}
+
+.bookmark-btn:not(.active) {
+  color: #6c757d;
+}
+
+.bookmark-icon {
+  transition: transform 0.2s ease;
+}
+
+.bookmark-btn:hover .bookmark-icon {
+  transform: scale(1.2);
+}
+
+.post-meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: #6c757d;
+  flex-wrap: wrap;
+}
+
+.post-date {
+  font-weight: 500;
+}
+
+.post-id {
+  color: #adb5bd;
+}
+
+.post-excerpt {
+  color: #495057;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.read-more-btn {
+  background: #007acc;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.read-more-btn:hover {
+  background: #005a9c;
+}
+
+.bookmarked-indicator {
+  font-size: 0.75rem;
+  color: #ffc107;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bookmarked-indicator::before {
+  content: '★';
+}
+
+@media (max-width: 768px) {
+  .blog-post-item {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .post-title {
+    font-size: 1.1rem;
+  }
+
+  .post-header {
+    gap: 0.5rem;
+  }
+
+  .post-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .read-more-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
